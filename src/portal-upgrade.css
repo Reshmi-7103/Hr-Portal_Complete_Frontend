@@ -1,0 +1,66 @@
+/* Shared visual system; deliberately loaded after page-specific styles. */
+:root { --portal-ink:#16273e; --portal-accent:#2563eb; --portal-border:#dce5ef; }
+button, input, select, textarea { font:inherit; }
+select, input[type="date"], input[type="datetime-local"] { min-height:42px; border:1px solid var(--portal-border); border-radius:11px; background-color:#fff; color:var(--portal-ink); padding:10px 12px; transition:box-shadow .18s,border-color .18s; color-scheme:light; }
+select { cursor:pointer; }
+select:focus, input[type="date"]:focus, input[type="datetime-local"]:focus { outline:none; border-color:var(--portal-accent); box-shadow:0 0 0 3px #2563eb24; }
+input[type="date"]::-webkit-calendar-picker-indicator, input[type="datetime-local"]::-webkit-calendar-picker-indicator { cursor:pointer; padding:5px; border-radius:6px; background-color:#eaf1ff; }
+@supports (appearance: base-select) {
+  select, ::picker(select) { appearance:base-select; }
+  ::picker(select) { margin-top:5px; border:1px solid var(--portal-border); padding:5px; border-radius:12px; box-shadow:0 12px 35px #16273e20; background:#fff; }
+  select option { padding:10px 12px; border-radius:7px; }
+  select option:hover, select option:checked { background:#eaf1ff; color:#174bb1; }
+}
+.portal-toast-stack { position:fixed; right:20px; top:18px; z-index:2147483647; display:grid; gap:9px; width:min(390px,calc(100vw - 32px)); pointer-events:none; }
+.portal-toast { background:#fff; border:1px solid #dce5ef; color:#17283f; border-left:4px solid #3b82f6; border-radius:12px; box-shadow:0 15px 40px #101e352a; padding:15px; display:flex; align-items:center; gap:12px; pointer-events:auto; animation:portal-enter .22s ease-out; overflow-wrap:anywhere; }
+.portal-toast.success { border-left-color:#16a34a; } .portal-toast.success>svg {color:#15803d;}
+.portal-toast.error { border-left-color:#dc2626; } .portal-toast.error>svg {color:#dc2626;}
+.portal-toast span { flex:1; font-size:14px; line-height:1.45; }
+.portal-toast button { border:0; background:transparent; padding:5px; cursor:pointer; color:#52637a; }
+@keyframes portal-enter { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:translateY(0)} }
+.applications-alert,.candidate-alert,.candidate-registration-error,.candidate-registration-success,.employee-activation-error,.employee-activation-success,.employee-attendance-alert,.employee-photo-error,.employee-photo-success,.employee-leave-alert,.employee-alert,.forgot-error,.forgot-success,.hra-notice,.hr-leave-alert,.hr-reg-error,.hr-reg-success,.login-error,.admin-error-message {display:none!important;}
+.hr-overview-card,.candidate-panel,.employee-dashboard-card,.hr-profile-card,.portal-office { border-radius:16px!important; box-shadow:0 5px 22px #18314e0a; transition:box-shadow .2s,transform .2s; }
+.hr-overview-card:hover { transform:translateY(-3px);box-shadow:0 10px 30px #18314e15; }
+.candidate-profile-edit-form { padding:clamp(12px,3vw,26px); background:#f8fafc; border:1px solid #dce5ef; border-radius:14px; }
+.candidate-profile-edit-form input,.candidate-profile-edit-form textarea { width:100%; min-width:0; border-radius:10px; padding:12px; border:1px solid #cbd5e1; }
+.candidate-profile-edit-form label { color:#334155; font-weight:600; }
+.candidate-profile-form-actions { display:flex; gap:10px; flex-wrap:wrap; }
+.candidate-crop-modal,.employee-crop-modal { max-height:calc(100dvh - 24px);overflow:auto; }
+.candidate-crop-canvas-wrap { width:min(320px,100%,calc(100dvh - 270px)); height:auto;aspect-ratio:1; }
+.portal-sidebar-backdrop { display:none; }
+.portal-office { margin:24px; padding:24px; background:white; border:1px solid #dce5ef; }
+.portal-office h2 {margin:0 0 8px;font-size:20px;color:#16273e;} .portal-office p {color:#52637a;margin:0 0 18px;}
+.portal-office-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.portal-office-grid label {display:grid;gap:6px;color:#334155;font-size:13px;font-weight:600;}
+.portal-office-grid input { min-width:0; width:100%; padding:10px;border:1px solid #dce5ef;border-radius:8px;}
+.portal-office-grid button {justify-self:start;background:#2563eb;color:white;border:0;padding:11px 18px;border-radius:8px;cursor:pointer;}
+@media(max-width:650px){
+  .portal-toast-stack{top:10px;right:10px;width:calc(100vw - 20px)}
+  .hr-dashboard .hr-sidebar{position:fixed!important;inset:0 auto 0 0;width:250px!important;min-width:250px!important;max-width:85vw;height:100dvh;z-index:1001;transform:translateX(-105%);transition:transform .22s ease; padding:20px 15px;overflow:auto;}
+  .hr-dashboard.portal-sidebar-open .hr-sidebar{transform:none}
+  .hr-dashboard.portal-sidebar-open .hr-sidebar .hr-brand span,.hr-dashboard.portal-sidebar-open .hr-sidebar .hr-nav-item span,.hr-dashboard.portal-sidebar-open .hr-sidebar .hr-logout span,.hr-dashboard.portal-sidebar-open .hr-sidebar .hr-menu-heading{display:inline!important;}
+  .hr-dashboard.portal-sidebar-open .hr-sidebar .hr-nav-item,.hr-dashboard.portal-sidebar-open .hr-sidebar .hr-logout{justify-content:flex-start; gap:12px;padding:12px;}
+  .portal-sidebar-backdrop{display:block;position:fixed;inset:0;background:#101c3b77;border:0;z-index:1000;}
+  .hr-dashboard .hr-main{width:100%;min-width:0;margin:0!important}
+  .hr-dashboard .hr-menu-toggle{display:flex!important}
+  .portal-office {margin:12px;padding:15px} .portal-office-grid{grid-template-columns:1fr}
+  .candidate-profile-edit-form [class*="grid"]{grid-template-columns:1fr!important}
+  .candidate-profile-edit-form input,.candidate-profile-edit-form textarea,select,input[type="date"]{font-size:16px!important}
+}
+@media(prefers-reduced-motion:reduce){.portal-toast,.hr-sidebar,.hr-overview-card{animation:none!important;transition:none!important}}
+.portal-date-field {position:relative;display:flex;align-items:center;width:100%;min-width:0;}
+.portal-date-field input[type=date]{width:100%;padding-right:44px!important;}
+.portal-date-field input::-webkit-calendar-picker-indicator{display:none;}
+.portal-date-field>button{position:absolute;right:6px;display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:8px;background:#eaf1ff;color:#2563eb;cursor:pointer;}
+.portal-date-popover{position:fixed;z-index:2147483000;width:min(300px,calc(100vw - 16px));padding:12px;border:1px solid #dce5ef;border-radius:14px;background:white;box-shadow:0 16px 42px #16273e30;animation:portal-enter .18s ease;max-height:calc(100dvh - 16px);overflow:auto;color:#16273e;}
+.portal-calendar-header{display:flex;align-items:center;gap:3px;margin-bottom:10px;}
+.portal-calendar-header strong{flex:1;text-align:center;font-size:14px;}
+.portal-calendar-header button,.portal-calendar-grid button,.portal-calendar-today{border:0;background:transparent;color:#16273e;border-radius:7px;cursor:pointer;padding:7px;}
+.portal-calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:13px;}
+.portal-calendar-grid span{padding:5px;color:#64748b;}
+.portal-calendar-grid button:hover:not(:disabled),.portal-calendar-header button:hover{background:#eaf1ff;}
+.portal-calendar-grid button.selected{background:#2563eb;color:#fff;}
+.portal-calendar-grid button:disabled{color:#b8c1ce;cursor:not-allowed;}
+.portal-calendar-today{display:block;margin:8px auto 0;color:#2563eb;}
+
+.portal-calendar-header select{min-width:0;min-height:32px;padding:4px;font-size:12px!important;flex:1;}
